@@ -56,7 +56,7 @@ setInterval(() => {
     if (!document.hidden) {
         refreshStats();
     }
-}, 5000);
+}, 30000);
 
 // -----------------------------
 // Quiz Lifecycle Integration
