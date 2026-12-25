@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#382b77">
+<title>DeepiDeva • Kids Quiz</title>
+<link rel="stylesheet" href="styles.css">
+<script src="quiz.js" defer></script>
+</head>
+<body>
+<div class="page">
+<header class="top"><a class="brand" href="#home" id="homeLink"><span class="logo">D<span>✦</span></span><span>DeepiDeva<small>KIDS QUIZ CLUB</small></span></a><div class="top-actions"><button class="quiet" id="audioToggle" type="button" aria-pressed="false">🔇 Sound off</button></div></header>
+<main id="main">
+<section id="welcome" class="welcome">
+<div class="hero">
+  <div class="hero-copy"><span class="eyebrow"><span class="live-dot"></span> JUNIOR GENIUS CHALLENGE</span><h1>Small questions.<br><span>Big discoveries!</span></h1><p>Explore science, space and the world around you. Collect stars and learn something new with every answer.</p><div class="hero-stats"><span>✨ 10 questions</span><span>🏆 100 points</span><span>⏳ No timer</span></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="planet">🪐</span><span class="rocket">🚀</span><div class="mascot"><div class="antenna"></div><div class="bot-head"><div class="bot-face"><i></i><i></i><b></b></div></div><div class="bot-body"><span>✦</span></div><div class="bot-arm left"></div><div class="bot-arm right"></div></div><span class="hello">Hi! I'm DeepiBot.</span></div>
+</div>
+<div class="entry-grid">
+<div class="card start-card"><h2>Ready to play?</h2><p class="muted">Choose a fun nickname and your class to join the challenge.</p>
+<form id="startForm"><label for="nickname">Your quiz nickname</label><div class="field-row"><input id="nickname" maxlength="20" placeholder="e.g. StarExplorer" autocomplete="off" required pattern="[A-Za-z0-9 _-]{1,20}" title="Use letters, numbers, spaces, underscores or hyphens"><button type="button" class="secondary" id="randomName" aria-label="Generate a random nickname">🎲</button></div><p class="hint">Use a made-up name, not your real name.</p>
+<fieldset><legend>Choose your class</legend><div class="class-options">
+<label><input type="radio" name="grade" value="4" required><span>4</span></label><label><input type="radio" name="grade" value="5"><span>5</span></label><label><input type="radio" name="grade" value="6" checked><span>6</span></label><label><input type="radio" name="grade" value="7"><span>7</span></label><label><input type="radio" name="grade" value="8"><span>8</span></label>
+</div></fieldset><button class="primary start" type="submit">Start the challenge <span>→</span></button></form></div>
+<aside class="card how-card"><h2>How to play</h2><div class="how"><span class="tile lavender">🎯</span><div><strong>Pick an answer</strong><p>Four choices, one correct answer.</p></div></div><div class="how"><span class="tile yellow">⭐</span><div><strong>Earn stars</strong><p>10 points for every correct answer.</p></div></div><div class="how"><span class="tile mint">💡</span><div><strong>Learn with DeepiBot</strong><p>Get English or Tanglish explanations.</p></div></div><div class="how"><span class="tile pink">🏅</span><div><strong>Celebrate your effort</strong><p>Finish to print your certificate.</p></div></div></aside>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="quiz-top"><div><span class="eyebrow purple" id="greeting"></span><h1>Let's discover!</h1></div><div class="score"><span>⭐</span><div><small>YOUR POINTS</small><strong id="scoreValue">0</strong></div></div></div>
+<div class="progress-label"><span id="questionCount">Question 1 of 10</span><span id="progressPercent">0% complete</span></div><div class="progress-track" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressTrack"><div id="progressBar"></div></div>
+<div class="quiz-grid"><article class="card question-card"><div class="question-meta"><span id="category" class="category"></span><span id="questionNumber" class="qnumber"></span></div><h2 id="questionText" tabindex="-1"></h2><div class="answers" id="answers"></div><div class="next-row"><span id="answerStatus" role="status"></span><button id="nextButton" class="primary" disabled>Next question →</button></div></article>
+<aside class="card bot-card"><div class="bot-title"><span class="bot-icon" aria-hidden="true">🤖</span><div><h2>DeepiBot</h2><p class="muted">Your learning guide</p></div></div><div class="language-switch" aria-label="Explanation language"><button id="englishButton" aria-pressed="true">English</button><button id="tanglishButton" aria-pressed="false">Tanglish</button></div><div id="botMessage" class="bot-message" role="status" aria-live="polite">Take your time and choose the answer you think is correct. I'll explain the science after you answer!</div><button id="listenButton" class="secondary listen" hidden>🔊 Listen to explanation</button><p id="voiceHint" class="hint"></p><div class="mini-tip"><span>✦</span> Mistakes are part of learning.</div></aside></div>
+</section>
+<section id="result" hidden><div class="result-banner"><span class="confetti" aria-hidden="true">✦ ✧ ✦</span><div class="trophy">🏆</div><h1 id="resultHeading" tabindex="-1">Challenge complete!</h1><p id="resultMessage"></p><div class="result-score"><strong id="finalScore"></strong><span> / 100 points</span></div><div id="resultStars" aria-label="Achievement stars"></div></div><div class="result-grid"><div class="card"><h2>Your achievement</h2><p class="muted" id="badgeDescription"></p><div class="certificate" id="certificate"><div class="cert-inner"><div class="cert-brand">✦ DEEPIDEVA KIDS QUIZ ✦</div><h2>Certificate of Achievement</h2><p>Presented to</p><div id="certName" class="cert-name"></div><p id="certDetails"></p><div class="cert-medal">🏅</div><strong id="certBadge"></strong><p id="certScore"></p><p id="certDate"></p><div class="cert-footer">Keep asking questions. Keep discovering!</div></div></div><div class="result-actions"><button class="primary" id="printButton">🖨 Print certificate</button><button class="secondary" id="restartButton">↻ Play again</button></div></div><div class="card review-card"><h2>Review your answers</h2><p class="muted">See what you learned today.</p><div id="reviewList"></div></div></div></section>
+</main>
+<footer><span>DeepiDeva Kids Quiz · Learn through play</span><span>🔒 No account, tracking or data sent to a server.</span></footer>
+</div>
+</body>
+</html>
