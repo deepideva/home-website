@@ -2,7 +2,7 @@
 const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 
 const API_URL = isLocal
-    ? `http://${location.hostname}:8001/api`
+    ? `http://${location.hostname}:8002/api`
     : null;
 
 async function refreshStats() {
@@ -205,3 +205,8 @@ document.getElementById("homeLink")
             leaveQuizSession();
         }
     });
+
+    // Hide participation dashboard when backend is not configured
+if (!API_URL) {
+    document.querySelector(".participation-dashboard").hidden = true;
+}
