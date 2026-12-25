@@ -1,17 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#382b77">
-<title>DeepiDeva • Kids Quiz</title>
+<title>Thiruporur Tech Kids | DeepiDeva</title>
+
 <link rel="stylesheet" href="styles.css">
+
 <script src="quiz.js" defer></script>
+<script src="participation.js" defer></script>
+<script src="result-share.js" defer></script>
+
+</head>
 </head>
 <body>
 <div class="page">
 <header class="top"><a class="brand" href="#home" id="homeLink"><span class="logo">D<span>✦</span></span><span>DeepiDeva<small>KIDS QUIZ CLUB</small></span></a><div class="top-actions"><button class="quiet" id="audioToggle" type="button" aria-pressed="false">🔇 Sound off</button></div></header>
 <main id="main">
+  <div class="community-title">
+    🚀 Thiruporur Tech Kids
+</div>
+<section class="participation-dashboard">
+    <div class="participation-header">
+        <h2>🏆 Quiz Participation</h2>
+        <span id="statsStatus">Connecting...</span>
+    </div>
+
+    <div class="participation-stats">
+        <div class="stat-box stat-purple">
+            <span>👥</span>
+            <strong id="totalAttempts">—</strong>
+            <small>Total attempts</small>
+        </div>
+
+        <div class="stat-box stat-green">
+            <span>🟢</span>
+            <strong id="activeSessions">—</strong>
+            <small>Active sessions</small>
+        </div>
+
+        <div class="stat-box stat-yellow">
+            <span>🏅</span>
+            <strong id="completedQuizzes">—</strong>
+            <small>Completed quizzes</small>
+        </div>
+    </div>
+</section>
 <section id="welcome" class="welcome">
 <div class="hero">
   <div class="hero-copy"><span class="eyebrow"><span class="live-dot"></span> JUNIOR GENIUS CHALLENGE</span><h1>Small questions.<br><span>Big discoveries!</span></h1><p>Explore science, space and the world around you. Collect stars and learn something new with every answer.</p><div class="hero-stats"><span>✨ 10 questions</span><span>🏆 100 points</span><span>⏳ No timer</span></div></div>
@@ -34,7 +70,11 @@
 </section>
 <section id="result" hidden><div class="result-banner"><span class="confetti" aria-hidden="true">✦ ✧ ✦</span><div class="trophy">🏆</div><h1 id="resultHeading" tabindex="-1">Challenge complete!</h1><p id="resultMessage"></p><div class="result-score"><strong id="finalScore"></strong><span> / 100 points</span></div><div id="resultStars" aria-label="Achievement stars"></div></div><div class="result-grid"><div class="card"><h2>Your achievement</h2><p class="muted" id="badgeDescription"></p><div class="certificate" id="certificate"><div class="cert-inner"><div class="cert-brand">✦ DEEPIDEVA KIDS QUIZ ✦</div><h2>Certificate of Achievement</h2><p>Presented to</p><div id="certName" class="cert-name"></div><p id="certDetails"></p><div class="cert-medal">🏅</div><strong id="certBadge"></strong><p id="certScore"></p><p id="certDate"></p><div class="cert-footer">Keep asking questions. Keep discovering!</div></div></div><div class="result-actions"><button class="primary" id="printButton">🖨 Print certificate</button><button class="secondary" id="restartButton">↻ Play again</button></div></div><div class="card review-card"><h2>Review your answers</h2><p class="muted">See what you learned today.</p><div id="reviewList"></div></div></div></section>
 </main>
-<footer><span>DeepiDeva Kids Quiz · Learn through play</span><span>🔒 No account, tracking or data sent to a server.</span></footer>
+<footer>
+    <span>DeepiDeva Kids Quiz · Learn through play</span>
+    <span>🔒 No account required. Nicknames stay on your device.
+    Participation counts use temporary session tokens.</span>
+</footer>
 </div>
 </body>
 </html>
